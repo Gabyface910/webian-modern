@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Debian -- The Universal Operating System</title>
+  <link rel="author" href="mailto:webmaster@debian.org">
+  <meta name="Description" content="Debian is an operating system and a distribution of Free Software. It is maintained and updated through the work of many users who volunteer their time and effort.">
+  <meta name="Generator" content="WML 2.32.0">
+  <meta name="Modified" content="2026-06-09 23:26:19">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobileoptimized" content="300">
+  <meta name="HandheldFriendly" content="true">
+  <link rel="alternate" type="application/rss+xml" title="Debian News" href="https://www.debian.org/News/news">
+  <link rel="alternate" type="application/rss+xml" title="Debian Project News" href="https://www.debian.org/News/weekly/dwn">
+  <link rel="alternate" type="application/rss+xml" title="Debian Security Advisories (titles only)" href="https://www.debian.org/security/dsa">
+  <link rel="alternate" type="application/rss+xml" title="Debian Security Advisories (summaries)" href="https://www.debian.org/security/dsa-long">
+  <link rel="shortcut icon" href="https://www.debian.org/favicon.ico">
+  <meta name="Keywords" content="debian, GNU, linux, unix, open source, free, DFSG">
+  <link rel="search" type="application/opensearchdescription+xml" title="Debian website search" href="https://www.debian.org/search.en.xml">
+  
+  <style>
+    :root {
+      --primary: #D70A53;
+      --primary-dark: #A80039;
+      --secondary: #1F2937;
+      --background: #F9FAFB;
+      --surface: #EAD3DB;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --transition: all 0.2s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .hidecss {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    #logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-search-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    #navbar ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    #navbar a {
+      color: var(--secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    #searchbox input[name="P"] {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 20px 0 0 20px;
+      outline: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      width: 160px;
+    }
+
+    #searchbox input[name="P"]:focus {
+      border-color: var(--primary);
+    }
+
+    #searchbox input[type="submit"] {
+      background-color: var(--secondary);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0 20px 20px 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    #searchbox input[type="submit"]:hover {
+      background-color: var(--text);
+    }
+
+    #searchbox p {
+      display: flex;
+    }
+
+    #breadcrumbs {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.25rem 2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    #splash {
+      background: linear-gradient(135deg, var(--secondary) 0%, #111827 100%);
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    #splash h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .nav-search-wrapper {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+      }
+      #navbar ul {
+        justify-content: center;
+      }
+      #searchbox p {
+        justify-content: center;
+      }
+    }
+
+    .column-header-group {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .column-header-group h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .column-header-group h2 {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 550px;
+      margin: 0 auto 2.5rem auto;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: #000;
+    }
+
+    .wrapper input[type="radio"] {
+      display: none;
+    }
+
+    .slider-wrapper {
+      width: 100%;
+      height: 0;
+      padding-bottom: 58%;
+      position: relative;
+    }
+
+    .slider-wrapper .inner {
+      width: 600%;
+      line-height: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slider-wrapper article {
+      width: 16.666%;
+      float: left;
+      position: relative;
+      height: 100%;
+    }
+
+    .slider-wrapper article img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info {
+      position: absolute;
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      z-index: 10;
+    }
+
+    .top-left {
+      top: 15px;
+      left: 15px;
+    }
+
+    #slide1:checked ~ .slider-wrapper .inner { left: 0%; }
+    #slide2:checked ~ .slider-wrapper .inner { left: -100%; }
+    #slide3:checked ~ .slider-wrapper .inner { left: -200%; }
+    #slide4:checked ~ .slider-wrapper .inner { left: -300%; }
+    #slide5:checked ~ .slider-wrapper .inner { left: -400%; }
+    #slide6:checked ~ .slider-wrapper .inner { left: -500%; }
+
+    .slider-dot-control {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      z-index: 20;
+    }
+
+    .slider-dot-control label {
+      cursor: pointer;
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      margin: 0 4px;
+      transition: var(--transition);
+    }
+
+    #slide1:checked ~ .slider-dot-control label[for="slide1"],
+    #slide2:checked ~ .slider-dot-control label[for="slide2"],
+    #slide3:checked ~ .slider-dot-control label[for="slide3"],
+    #slide4:checked ~ .slider-dot-control label[for="slide4"],
+    #slide5:checked ~ .slider-dot-control label[for="slide5"],
+    #slide6:checked ~ .slider-dot-control label[for="slide6"] {
+      background: #fff;
+      transform: scale(1.2);
+    }
+    
+    .feature-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .feature-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+
+    .community-icon-wrap {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background: rgba(215, 10, 83, 0.05);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .community-icon-wrap img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .feature-text-wrap h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .feature-text-wrap p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .os-img-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+
+    .os-img-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: calc(var(--radius) - 4px);
+      margin-bottom: 1.5rem;
+    }
+
+    .os-dl-btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white !important;
+      padding: 0.75rem 2.25rem;
+      border-radius: 30px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(215, 10, 83, 0.25);
+    }
+
+    .os-dl-btn:hover {
+      background-color: var(--primary-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .os-other-download {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    .news-panel {
+      grid-column: 1 / -1;
+      margin: 3.5rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .project-news {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-news:last-of-type {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .date-as-calendar {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 110px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .project-news-content {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .project-news-content-end {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .rss_logo {
+      background-color: #F97316;
+      color: white !important;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    footer {
+      background-color: var(--secondary);
+      color: #9CA3AF;
+      padding: 4rem 2rem;
+      margin-top: 4rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    #pageLang {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      border-bottom: 1px solid #374151;
+      padding-bottom: 1.5rem;
+      color: #D1D5DB;
+    }
+
+    #langSelector a {
+      color: #F3F4F6;
+      text-decoration: underline;
+    }
+
+    #langContainer {
+      display: inline-block;
+      margin-left: 0.5rem;
+    }
+
+    #langContainer select {
+      background: #374151;
+      color: white;
+      border: 1px solid #4B5563;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    #fineprint p {
+      margin-bottom: 0.6rem;
+    }
+
+    #fineprint a {
+      color: #F3F4F6;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div id="logo">
+      <a href="https://www.debian.org/" title="Debian Home"><img src="https://www.debian.org/Pics/openlogo-50.png" style="width: 100%; height: auto;" alt="Debian"></a>
+    </div>
+    <div class="nav-search-wrapper">
+      <div id="navbar">
+        <p class="hidecss"><a href="#content">Skip Quicknav</a></p>
+        <ul>
+          <li><a href="https://bits.debian.org/" title="Bits from Debian">Blog</a></li>
+          <li><a href="./micronews/index.html" title="Micronews from Debian">Micronews</a></li>
+          <li><a href="https://planet.debian.org/" title="The Planet of Debian">Planet</a></li>
+          <li><a href="https://wiki.debian.org/" title="The Debian Wiki">Wiki</a></li>
+        </ul>
+      </div>
+      <div id="searchbox">
+        <form name="p" method="get" action="https://search.debian.org/cgi-bin/omega">
+          <p>
+            <input type="hidden" name="DB" value="en">
+            <input name="P" value="" size="14" placeholder="Search...">
+            <input type="submit" value="Search">
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <p id="breadcrumbs">&nbsp; </p>
+</header>
+
+<section id="content">
+  <div id="splash">
+    <h1>The universal operating system</h1>
+  </div>
+
+  <main>
+    <div class="column-left">
+      <div class="column-header-group">
+        <h1>Our Community</h1>
+        <h2>Debian is a Community of People!</h2>
+      </div>
+
+      <div class="wrapper">
+        <input checked="" type="radio" name="slider" id="slide1">
+        <input type="radio" name="slider" id="slide2">
+        <input type="radio" name="slider" id="slide3">
+        <input type="radio" name="slider" id="slide4">
+        <input type="radio" name="slider" id="slide5">
+        <input type="radio" name="slider" id="slide6">
+        <div class="slider-wrapper">
+          <div class="inner">
+            <article>
+              <div class="info top-left"><h3>DC25 Group Photo</h3></div>
+              <img src="https://www.debian.org/Pics/debconf25_group_photo.jpg" alt="DebConf25 Group Photo" width="1024" height="598">
+            </article>
+            <article>
+              <div class="info top-left"><h3>MiniDebConf Hamburg 2026</h3></div>
+              <img src="https://www.debian.org/Pics/mini-dc26-hamburg.jpg" alt="Group photo of the MiniDebConf Hamburg 2026" width="933" height="576">
+            </article>
+            <article>
+              <div class="info top-left"><h3>MiniDebConf Campinas 2026</h3></div>
+              <img src="https://www.debian.org/Pics/mini-dc26-campinas.jpg" alt="Group photo of the MiniDebConf Campinas 2026" width="1024" height="575">
+            </article>
+            <article>
+              <div class="info top-left"><h3>Screenshot Calamares Installer</h3></div>
+              <img src="https://www.debian.org/Pics/calamares-installer.png" alt="Screenshot from the Calamares installer" width="1282" height="777">
+            </article>
+            <article>
+              <div class="info top-left"><h3>Debian is like a Swiss Army Knife</h3></div>
+              <img src="https://www.debian.org/Pics/debian-swiss-knife-hands-1024x576.jpg" alt="Debian is like a Swiss Army Knife" width="1024" height="576">
+            </article>
+            <article>
+              <div class="info top-left"><h3>People have fun with Debian</h3></div>
+              <img src="https://www.debian.org/Pics/debian-funny-people-1024x576.jpg" alt="Debian people at Debconf18 in Hsinchu really having fun" width="1024" height="576">
+            </article>
+          </div>
+        </div>
+        <div class="slider-dot-control">
+          <label for="slide1"></label>
+          <label for="slide2"></label>
+          <label for="slide3"></label>
+          <label for="slide4"></label>
+          <label for="slide5"></label>
+          <label for="slide6"></label>
+        </div>
+      </div>
+      <div style="padding:31px">
+        <br><br><br>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/intro/people" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/users.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/intro/people">People</a></h2>
+          <p>Who we are and what we do</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/intro/philosophy" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/heartbeat.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/intro/philosophy">Our Philosophy</a></h2>
+          <p>Why we do it, and how we do it</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/devel/join/" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/user-plus.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/devel/join/">Get Involved, Contribute</a></h2>
+          <p>How you can join us!</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/intro/index#community" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/list.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/intro/index#community">More...</a></h2>
+          <p>Additional information about the Debian community</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="column-right">
+      <div class="column-header-group">
+        <h1>Our Operating System</h1>
+        <h2>Debian is a complete, free operating system!</h2>
+      </div>
+      
+      <div class="os-img-container">
+        <img src="https://www.debian.org/Pics/debian-logo-1024x576.png" alt="Debian" width="1024" height="576">
+        <a href="https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.5.0-amd64-netinst.iso" class="os-dl-btn">Download</a>
+        <a href="./distrib/index.html" class="os-other-download">Other downloads</a>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/intro/why_debian" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/trophy.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/intro/why_debian">Why Debian?</a></h2>
+          <p>What makes Debian special</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/support" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/life-ring.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/support">User Support</a></h2>
+          <p>Getting help and documentation</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/security/" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/security.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/security/">Security Updates</a></h2>
+          <p>Debian Security Advisories (DSA)</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="community-icon-wrap">
+          <a href="https://www.debian.org/intro/index#software" aria-hidden="true">
+            <img src="https://www.debian.org/Pics/list.svg" alt="">
+          </a>
+        </div>
+        <div class="feature-text-wrap">
+          <h2><a href="https://www.debian.org/intro/index#software">More...</a></h2>
+          <p>Further links to downloads and software</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-panel">
+      <div class="column-header-group" style="text-align: left; margin-bottom: 1.5rem;">
+        <h1>Project News</h1>
+        <h2>News and Announcements about Debian</h2>
+      </div>
+
+      <div class="project-news">
+        <time datetime="2026-05-16" class="date-as-calendar"><span class="day">16</span> <span class="month">May</span> <span class="year">2026</span></time>
+        <div class="project-news-content"><a href="https://www.debian.org/News/2026/20260516">Updated Debian 13: 13.5 released</a></div>
+      </div>
+      <div class="project-news">
+        <time datetime="2026-05-16" class="date-as-calendar"><span class="day">16</span> <span class="month">May</span> <span class="year">2026</span></time>
+        <div class="project-news-content"><a href="https://www.debian.org/News/2026/2026051602">Updated Debian 12: 12.14 released</a></div>
+      </div>
+      <div class="project-news">
+        <time datetime="2025-08-09" class="date-as-calendar"><span class="day">09</span> <span class="month">August</span> <span class="year">2025</span></time>
+        <div class="project-news-content"><a href="https://www.debian.org/News/2025/20250809">Debian 13 <q>trixie</q> released</a></div>
+      </div>
+      <div class="project-news">
+        <time datetime="2025-08-03" class="date-as-calendar"><span class="day">03</span> <span class="month">August</span> <span class="year">2025</span></time>
+        <div class="project-news-content"><a href="https://www.debian.org/News/2025/20250803">DebConf25 closes in Brest and DebConf26 announced</a></div>
+      </div>
+      <div class="project-news">
+        <time datetime="2024-08-31" class="date-as-calendar"><span class="day">31</span> <span class="month">August</span> <span class="year">2024</span></time>
+        <div class="project-news-content"><a href="https://www.debian.org/News/2024/2024083102">Updated Debian 11: 11.11 released</a></div>
+      </div>
+      
+      <div class="project-news" style="border: none;">
+        <div class="project-news-content project-news-content-end">
+          <a href="https://www.debian.org/News">All the news &rarr;</a>
+          <a class="rss_logo" href="https://www.debian.org/News/news">RSS Feed</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<footer id="footer">
+  <div class="footer-wrapper">
+    <div id="pageLang">
+      <div id="langSelector">
+        This page is also available in the following languages:
+        <div id="langContainer">
+          <select onchange="location = this.value;">
+            <option value="" disabled="" selected="">Select your language</option>
+            <option value="https://www.debian.org/index.ca.html" title="Catalan" lang="ca">català</option>
+            <option value="https://www.debian.org/index.da.html" title="Danish" lang="da">dansk</option>
+            <option value="https://www.debian.org/index.de.html" title="German" lang="de">Deutsch</option>
+            <option value="https://www.debian.org/index.es.html" title="Spanish" lang="es">español</option>
+            <option value="https://www.debian.org/index.fr.html" title="French" lang="fr">français</option>
+            <option value="https://www.debian.org/index.gl.html" title="Galician" lang="gl">Galego</option>
+            <option value="https://www.debian.org/index.id.html" title="Indonesian" lang="id">Indonesia</option>
+            <option value="https://www.debian.org/index.it.html" title="Italian" lang="it">Italiano</option>
+            <option value="https://www.debian.org/index.hu.html" title="Hungarian" lang="hu">magyar</option>
+            <option value="https://www.debian.org/index.nl.html" title="Dutch" lang="nl">Nederlands</option>
+            <option value="https://www.debian.org/index.nb.html" title="Norwegian" lang="nb">norsk&nbsp;(bokmål)</option>
+            <option value="https://www.debian.org/index.pl.html" title="Polish" lang="pl">polski</option>
+            <option value="https://www.debian.org/index.pt.html" title="Portuguese" lang="pt">Português</option>
+            <option value="https://www.debian.org/index.fi.html" title="Finnish" lang="fi">suomi</option>
+            <option value="https://www.debian.org/index.sv.html" title="Swedish" lang="sv">svenska</option>
+            <option value="https://www.debian.org/index.vi.html" title="Vietnamese" lang="vi">Tiếng Việt</option>
+            <option value="https://www.debian.org/index.tr.html" title="Turkish" lang="tr">Türkçe</option>
+            <option value="https://www.debian.org/index.bg.html" title="Bulgarian" lang="bg">Български (Bəlgarski)</option>
+            <option value="https://www.debian.org/index.ru.html" title="Russian" lang="ru">Русский (Russkij)</option>
+            <option value="https://www.debian.org/index.uk.html" title="Ukrainian" lang="uk">українська (ukrajins'ka)</option>
+            <option value="https://www.debian.org/index.ar.html" title="Arabic" lang="ar">عربية (Arabiya)</option>
+            <option value="https://www.debian.org/index.zh-cn.html" title="Chinese (China)" lang="zh-CN">中文(简)</option>
+            <option value="https://www.debian.org/index.zh-hk.html" title="Chinese (Hong Kong)" lang="zh-HK">中文(HK)</option>
+            <option value="https://www.debian.org/index.zh-tw.html" title="Chinese (Taiwan)" lang="zh-TW">中文(繁)</option>
+            <option value="https://www.debian.org/index.ko.html" title="Korean" lang="ko">한국어 (Korean)</option>
+            <option value="https://www.debian.org/index.el.html" title="Greek" lang="el">Ελληνικά (Ellinika)</option>
+            <option value="https://www.debian.org/index.fa.html" title="Persian" lang="fa">فارسی (Farsi)</option>
+          </select>
+        </div>
+        <br><span style="font-size: 0.8rem; color:#9CA3AF;">How to set <a href="https://www.debian.org/intro/cn">the default document language</a></span>
+      </div>
+    </div>
+
+    <div id="fineprint">
+      <p>See our <a href="https://www.debian.org/contact">contact page</a> to get in touch. Web site source code is <a href="https://salsa.debian.org/webmaster-team/webwml">available</a>.</p>
+      <p style="color: #6B7280; font-size: 0.8rem; margin-top: 0.5rem;">
+        Last Modified: Tue, Jun 17 21:48:37 UTC 2026 &emsp; Last Built: Tue, Jun 12 21:48:37 UTC 2026
+      </p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+        Copyright © 1997-2026 <a href="https://www.spi-inc.org/">SPI</a> and others; See <a href="https://www.debian.org/license" rel="copyright">license terms</a><br>
+        Debian is a registered <a href="https://www.debian.org/trademark">trademark</a> of Software in the Public Interest, Inc.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

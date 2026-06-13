@@ -1,0 +1,242 @@
+/* --- GLOBAL DESIGN SYSTEM --- */
+:root {
+  --primary: #D70A53;       /* Debian Red */
+  --primary-dark: #A80039;
+  --secondary: #1F2937;     /* Slate Dark */
+  --background: #F9FAFB;    /* Subtle Light Gray */
+  --surface: #EAD3DB;
+  --text: #111827;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --transition: all 0.2s ease-in-out;
+}
+
+/* Base resets & typography */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  background-color: var(--background) !important;
+  color: var(--text) !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+a {
+  color: var(--primary) !important;
+  text-decoration: none !important;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary-dark) !important;
+  text-decoration: underline !important;
+}
+
+/* --- HEADER & NAVIGATION OVERHAUL --- */
+#header {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+
+#upperheader {
+  max-width: 1200px;
+  margin: 0 auto !important;
+  padding: 1rem 2rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#logo img {
+  height: 45px !important;
+  width: auto !important;
+}
+
+/* Modern search bar layout */
+#searchbox p {
+  display: flex !important;
+  margin: 0 !important;
+}
+
+#searchbox input[name="P"] {
+  padding: 0.5rem 1rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 20px 0 0 20px !important;
+  outline: none !important;
+  font-size: 0.9rem !important;
+}
+
+#searchbox input[type="submit"] {
+  background-color: var(--secondary) !important;
+  color: white !important;
+  border: none !important;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 0 20px 20px 0 !important;
+  cursor: pointer !important;
+  transition: var(--transition);
+}
+
+#searchbox input[type="submit"]:hover {
+  background-color: var(--text) !important;
+}
+
+/* Navbar links */
+#navbar {
+  background: transparent !important;
+  max-width: 1200px;
+  margin: 0 auto !important;
+  padding: 0 2rem 0.75rem 2rem !important;
+}
+
+#navbar ul {
+  display: flex !important;
+  list-style: none !important;
+  gap: 1.5rem !important;
+  padding: 0 !important;
+}
+
+#navbar a {
+  color: var(--secondary) !important;
+  font-weight: 500 !important;
+  font-size: 0.95rem !important;
+}
+
+#breadcrumbs {
+  max-width: 1200px;
+  margin: 0 auto !important;
+  padding: 0.5rem 2rem !important;
+  font-size: 0.85rem !important;
+  color: var(--text-muted) !important;
+}
+
+/* --- MAIN CONTENT LAYOUT --- */
+section, #content {
+  max-width: 1200px;
+  margin: 2rem auto !important;
+  padding: 0 2rem !important;
+}
+
+/* Splash header styling */
+#splash {
+  background: linear-gradient(135deg, var(--secondary) 0%, #111827 100%) !important;
+  color: white !important;
+  text-align: center !important;
+  padding: 3rem 2rem !important;
+  border-radius: var(--radius) !important;
+  margin-bottom: 2.5rem !important;
+}
+
+#splash h1 {
+  font-size: 2.5rem !important;
+  font-weight: 800 !important;
+}
+
+/* Flexbox/Grid alignment for older legacy columns */
+.row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 2rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.column {
+  flex: 1 1 300px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 1.5rem !important;
+  box-shadow: var(--shadow) !important;
+  transition: var(--transition);
+}
+
+.column:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Headings structure inside content */
+h1 {
+  font-size: 1.5rem !important;
+  color: var(--secondary) !important;
+  margin-bottom: 1rem !important;
+}
+
+h2 {
+  font-size: 1.15rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+/* OS / Button actions formatting */
+.os-img-container {
+  text-align: center !important;
+}
+
+.os-dl-btn {
+  display: inline-block !important;
+  background-color: var(--primary) !important;
+  color: white !important;
+  padding: 0.6rem 2rem !important;
+  border-radius: 30px !important;
+  font-weight: 600 !important;
+  margin-top: 1rem !important;
+  box-shadow: 0 4px 10px rgba(215, 10, 83, 0.2) !important;
+}
+
+/* Project news stream */
+.project-news {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 1.5rem !important;
+  padding: 0.75rem 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.date-as-calendar {
+  color: var(--primary) !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* --- SYSTEM FOOTER --- */
+footer, #footer {
+  background-color: var(--secondary) !important;
+  color: #9CA3AF !important;
+  padding: 3rem 2rem !important;
+  margin-top: 5rem !important;
+}
+
+#footer a {
+  color: #F3F4F6 !important;
+}
+
+#pageLang, #fineprint {
+  max-width: 1200px;
+  margin: 0 auto !important;
+  line-height: 1.8 !important;
+}
+
+#pageLang {
+  border-bottom: 1px solid #374151 !important;
+  padding-bottom: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+#langContainer select {
+  background: #374151 !important;
+  color: white !important;
+  border: 1px solid #4B5563 !important;
+  padding: 0.3rem 0.75rem !important;
+  border-radius: 6px !important;
+}
+
+/* Hide clutter elements */
+hr, .clr {
+  display: none !important;
+}
